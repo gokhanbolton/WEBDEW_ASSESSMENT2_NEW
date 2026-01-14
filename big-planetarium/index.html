@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Big Planetarium | The Milky Way</title>
+  <meta name="description" content="An accessible introduction to the Milky Way galaxy from Big Planetarium." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Big Planetarium home">Big Planetarium</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a aria-current="page" href="index.html">Milky Way</a></li>
+          <li><a href="planets.html">Planets</a></li>
+          <li><a href="mars.html">Planet: Mars</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="hero-title">Explore the Milky Way</h1>
+          <p>
+            We’re Big Planetarium—an educational planetarium that loves helping everyone learn about space.
+            This prototype site introduces the Milky Way and our Solar System in a clear, accessible way.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button" href="planets.html">Explore the planets</a>
+            <a class="button button-secondary" href="mars.html">Visit Mars</a>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            src="images/milky-way.jpg"
+            alt="A wide band of the Milky Way galaxy across a dark night sky."
+          />
+          <figcaption>Our home galaxy: the Milky Way.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content" aria-labelledby="overview-title">
+      <div class="container">
+        <h2 id="overview-title">Milky Way overview</h2>
+
+        <div class="two-col">
+          <article>
+            <h3>What is the Milky Way?</h3>
+            <p>
+              The Milky Way is the galaxy that contains our Solar System. A galaxy is a huge collection of stars,
+              gas, dust, and planets held together by gravity.
+            </p>
+          </article>
+
+          <article>
+            <h3>Where are we inside it?</h3>
+            <p>
+              Our Solar System sits in one of the Milky Way’s spiral arms. From Earth, the Milky Way can look like a
+              bright, cloudy band stretching across the night sky.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" aria-labelledby="solar-title">
+      <div class="container">
+        <h2 id="solar-title">Our Solar System at a glance</h2>
+
+        <figure class="media">
+          <img
+            src="images/solar-system.jpg"
+            alt="A diagram showing the Sun and the planets in the Solar System."
+          />
+          <figcaption>
+            The Sun is at the center. The planets orbit it in predictable paths.
+          </figcaption>
+        </figure>
+
+        <p>
+          Ready to learn about individual worlds? Visit the planets page for a simple guide, or jump straight to Mars.
+        </p>
+      </div>
+    </section>
+
+    <section class="interactive" aria-labelledby="fact-title">
+      <div class="container">
+        <h2 id="fact-title">Quick fact (interactive)</h2>
+        <p>
+          Press the button to reveal a fun fact. This works with mouse, touch, and keyboard.
+        </p>
+
+        <button id="factButton" class="button" type="button" aria-expanded="false" aria-controls="factPanel">
+          Reveal a fun fact
+        </button>
+
+        <div id="factPanel" class="panel" hidden>
+          <p>
+            The Milky Way is a barred spiral galaxy—meaning it has a bright central “bar” of stars.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Big Planetarium. Educational prototype website.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

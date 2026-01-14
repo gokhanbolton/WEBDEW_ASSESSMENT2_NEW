@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Big Planetarium | Mars</title>
+  <meta name="description" content="An accessible planet page about Mars, the Red Planet." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Big Planetarium home">Big Planetarium</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Milky Way</a></li>
+          <li><a href="planets.html">Planets</a></li>
+          <li><a aria-current="page" href="mars.html">Planet: Mars</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="mars-title">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="mars-title">Mars: The Red Planet</h1>
+          <p>
+            Mars is a rocky planet with a thin atmosphere and a dusty, reddish surface.
+            Scientists study Mars to learn about its history, climate, and whether it could have supported life.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button" href="planets.html">Back to planets</a>
+            <button id="marsFactBtn" class="button button-secondary" type="button" aria-expanded="false" aria-controls="marsFactPanel">
+              Reveal a Mars fact
+            </button>
+          </div>
+
+          <div id="marsFactPanel" class="panel" hidden>
+            <p>
+              Mars has the tallest volcano in the Solar System: Olympus Mons.
+            </p>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            src="images/mars-rover.jpg"
+            alt="A robotic rover vehicle on the surface of Mars."
+          />
+          <figcaption>A rover exploring the Martian surface.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content" aria-labelledby="surface-title">
+      <div class="container">
+        <h2 id="surface-title">What does Mars look like?</h2>
+
+        <figure class="media">
+          <img
+            src="images/mars-surface.jpg"
+            alt="A rocky, reddish landscape on the surface of Mars."
+          />
+          <figcaption>
+            Mars is known for its red color, caused by iron-rich dust.
+          </figcaption>
+        </figure>
+
+        <div class="two-col">
+          <article>
+            <h3>Atmosphere</h3>
+            <p>
+              Mars has a very thin atmosphere, mostly made of carbon dioxide. Because the air is thin,
+              temperatures can change a lot from day to night.
+            </p>
+          </article>
+
+          <article>
+            <h3>Water and ice</h3>
+            <p>
+              Mars has ice at its poles and signs that water once flowed across its surface.
+              Finding evidence of water helps scientists understand Mars’s past.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" aria-labelledby="media-title">
+  <div class="container">
+    <h2 id="media-title">Media</h2>
+    <p>
+      Some networks block embedded videos. Use the button below to open the Mars exploration video in a new tab.
+    </p>
+
+    <a class="button" href="https://www.youtube.com/watch?v=D8pnmwOXhoY" target="_blank" rel="noopener noreferrer">
+      Open Mars exploration video
+    </a>
+  </div>
+</section>
+
+<section class="content" aria-labelledby="interactive-title">
+  <div class="container">
+    <h2 id="interactive-title">Interactive: Your weight on Mars</h2>
+    <p>
+      Enter a weight from Earth to see what it would feel like on Mars. This works with keyboard and screen readers.
+    </p>
+
+    <form class="card form" id="weightForm">
+      <label for="earthWeight">Your weight on Earth (kg)</label>
+      <input
+        id="earthWeight"
+        name="earthWeight"
+        type="number"
+        inputmode="decimal"
+        min="0"
+        step="0.1"
+        required
+      />
+
+      <button class="button" type="submit">Calculate</button>
+
+      <p id="weightResult" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Big Planetarium. Educational prototype website.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+
+  <script>
+    // Mars page interaction: accessible toggle
+    const btn = document.getElementById("marsFactBtn");
+    const panel = document.getElementById("marsFactPanel");
+
+    if (btn && panel) {
+      btn.addEventListener("click", () => {
+        const isHidden = panel.hasAttribute("hidden");
+
+        if (isHidden) {
+          panel.removeAttribute("hidden");
+          btn.setAttribute("aria-expanded", "true");
+          btn.textContent = "Hide the Mars fact";
+        } else {
+          panel.setAttribute("hidden", "");
+          btn.setAttribute("aria-expanded", "false");
+          btn.textContent = "Reveal a Mars fact";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
